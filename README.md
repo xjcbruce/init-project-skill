@@ -1,11 +1,13 @@
 # init-project
 
-`init-project` 是一个用于初始化工程目录的 Agent Skill，也可以作为 Python 脚本直接运行。它适用于 macOS 和 Linux，使用 Python 3.9 或更新版本的标准库。
+**English** | [简体中文](README.zh-CN.md)
 
-技能会在已有目录中补齐以下结构。已有的 `AGENTS.md` 和各目录中的文件会原样保留，`.gitignore` 会补齐 `/_deprecated/` 和 `/_tmp/` 规则。重复执行不会重复写入规则。
+`init-project` is an Agent Skill for setting up a project folder. You can invoke it from an agent or run it directly as a Python script. It supports macOS and Linux and uses the Python 3.9+ standard library.
+
+The skill fills in the following structure in an existing directory. It preserves any existing `AGENTS.md` and folder contents, and adds the `/_deprecated/` and `/_tmp/` rules to `.gitignore` as needed. Repeated runs keep a single copy of each rule added by the skill.
 
 ```text
-工程目录/
+project/
 ├── _deprecated/
 ├── _prompt/
 ├── _tmp/
@@ -15,40 +17,40 @@
 └── .gitignore
 ```
 
-## 安装到 Agent
+## Install for an agent
 
-在仓库根目录运行以下命令。以 Codex 为例，先预览安装路径，再创建安装入口。
+Run these commands from the repository root to preview and install the skill for Codex.
 
 ```sh
 python3 init-project/scripts/install.py --agent codex --dry-run
 python3 init-project/scripts/install.py --agent codex
 ```
 
-安装后，在目标工程目录中打开新的 Agent 会话，选用 `init-project`，并发送这条指令。
+After installation, open a new agent session in the target project directory, select `init-project`, and send this prompt.
 
-> 帮我在当前文件夹初始化一个工程。
+> Initialize the current directory as a project folder.
 
-安装器也支持 Pi、Cursor 和 DeepSeek Harness。各端路径、复制安装、更新和卸载步骤见 [安装说明](init-project/INSTALL.md)。
+The installer also supports Pi, Cursor, and DeepSeek Harness. For installation paths, copy mode, updates, and removal, see the [installation guide in Simplified Chinese](init-project/INSTALL.md).
 
-## 在终端使用
+## Run from the terminal
 
-将 `/path/to/project` 换成一个已存在的目录。第一条命令预览改动，第二条执行初始化。省略 `--target` 时使用当前工作目录。
+Replace `/path/to/project` with an existing directory. Use `--dry-run` to preview the changes. If you omit `--target`, the script uses the current working directory.
 
 ```sh
 python3 init-project/scripts/init_project.py --target "/path/to/project" --dry-run
 python3 init-project/scripts/init_project.py --target "/path/to/project"
 ```
 
-## 运行测试
+## Run the tests
 
-在仓库根目录用 `unittest` 运行测试。
+Run `unittest` from the repository root.
 
 ```sh
 python3 -B -m unittest discover -s init-project/tests -v
 ```
 
-测试用临时目录模拟目标工程和安装用户目录，并校验生成的 `AGENTS.md` 与[技能内的模板](init-project/templates/AGENTS.md)一致。安装 Git 后，测试还会用 `git check-ignore` 验证忽略规则。
+The tests use temporary project and home directories and compare the generated `AGENTS.md` with the [bundled template](init-project/templates/AGENTS.md). When Git is installed, the suite also checks the ignore rules with `git check-ignore`.
 
-## 许可证
+## License
 
-本项目采用 [MIT 许可证](LICENSE)。
+This project is licensed under the [MIT License](LICENSE).
