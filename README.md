@@ -30,7 +30,7 @@ After installation, open a new agent session in the target project directory, se
 
 > Initialize the current directory as a project folder.
 
-The installer also supports Pi, Cursor, and DeepSeek Harness. For installation paths, copy mode, updates, and removal, see the [installation guide in Simplified Chinese](init-project/INSTALL.md).
+The installer also supports Pi, Cursor, and DeepSeek Harness. For installation paths, copy mode, updates, and removal, see the [installation guide](init-project/INSTALL.md).
 
 ## Run from the terminal
 

@@ -43,4 +43,4 @@ license: MIT
 
 ## 边界
 
-本 Skill 只初始化指定的工程目录，不执行 `scripts/install.py`，不修改全局 Skills 安装。安装、更新和卸载步骤见 [安装说明](INSTALL.md)。
+本 Skill 只初始化指定的工程目录，不执行 `scripts/install.py`，不修改全局 Skills 安装。安装、更新和卸载步骤见 [安装说明](INSTALL.zh-CN.md)。

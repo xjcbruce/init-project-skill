@@ -30,7 +30,7 @@ python3 init-project/scripts/install.py --agent codex
 
 > 帮我在当前文件夹初始化一个工程。
 
-安装器也支持 Pi、Cursor 和 DeepSeek Harness。各端路径、复制安装、更新和卸载步骤见 [安装说明](init-project/INSTALL.md)。
+安装器也支持 Pi、Cursor 和 DeepSeek Harness。各端路径、复制安装、更新和卸载步骤见 [安装说明](init-project/INSTALL.zh-CN.md)。
 
 ## 在终端使用
 
